@@ -83,7 +83,7 @@ const app0=document.getElementById("app");
 const CODE_=(location.search.slice(1).split("&")[0]||"").replace(/[^A-Za-z0-9]/g,"");
 let R=null,RERR="";
 if(CODE_.length>=8){app0.innerHTML='<div class="done"><h1>Einen Moment …</h1><p class="sub">Ihre Unterlagen werden geladen.</p></div>';
- try{const r=await fetch(API+"?a=get&c="+CODE_);const j=await r.json();if(j.ok)R=j;else RERR=j.fehler||"Link nicht gefunden"}catch(e){RERR="Keine Verbindung – bitte später erneut öffnen."}}
+ try{const r=await fetch(API+"?a=get&id="+CODE_);const j=await r.json();if(j.ok)R=j;else RERR=j.fehler||"Link nicht gefunden"}catch(e){RERR="Keine Verbindung – bitte später erneut öffnen."}}
 let BERATER={n:"Emil Destanovic",r:"Geschäftsstellenleiter & Partner",m:"emil.destanovic@provinzial.de",t:"05241 23 40 40",w:"Ihr Berater"};
 if(R&&R.berater)BERATER=R.berater;
 const MAIL=BERATER.m,FIRMA="Geschäftsstelle Destanovic, Fellner & Mundt OHG";
@@ -123,7 +123,7 @@ app.innerHTML=(INAPP?'<div class="inapp">Tipp: Damit das Zurücksenden klappt, o
   <div class="mini"><span id="st">Noch nicht unterschrieben</span><button class="lnk" type="button" id="clr">Löschen</button></div></div>
   <p class="legal">Elektronische Unterschrift (einfache elektronische Signatur). Beim Absenden entsteht eine PDF mit Ihrer Unterschrift, Datum und Uhrzeit, ${CODE_?"die direkt an "+esc(BERATER.n)+" übermittelt und in der Geschäftsstelle abgelegt wird.":"die Sie uns per WhatsApp oder Mail schicken. Ihre Daten werden dabei nicht auf einem Server gespeichert."}</p>`;
 const go=document.getElementById("go"),why=document.getElementById("why");
-if(D.p==="API"){(async()=>{const a=document.getElementById("docbtn"),sm=document.getElementById("docsm");try{const r=await fetch(API+"?a=doc&c="+CODE_);const j=await r.json();if(!j.ok)throw 0;const bin=Uint8Array.from(atob(j.b64),c=>c.charCodeAt(0));a.href=URL.createObjectURL(new Blob([bin],{type:j.typ||"application/pdf"}));sm.textContent="Öffnet sich in einem neuen Fenster – danach hierher zurück"}catch(e){sm.textContent="Konnte nicht geladen werden – bitte Seite neu laden"}})()}
+if(D.p==="API"){(async()=>{const a=document.getElementById("docbtn"),sm=document.getElementById("docsm");try{const r=await fetch(API+"?a=doc&id="+CODE_);const j=await r.json();if(!j.ok)throw 0;const bin=Uint8Array.from(atob(j.b64),c=>c.charCodeAt(0));a.href=URL.createObjectURL(new Blob([bin],{type:j.typ||"application/pdf"}));sm.textContent="Öffnet sich in einem neuen Fenster – danach hierher zurück"}catch(e){sm.textContent="Konnte nicht geladen werden – bitte Seite neu laden"}})()}
 document.getElementById("docbtn")&&document.getElementById("docbtn").addEventListener("click",e=>{if(e.currentTarget.getAttribute("href")==="#")e.preventDefault()});
 let signed=false;
 {const st=document.querySelectorAll(".steps span");if(st.length){st[0].onclick=()=>document.querySelector(".doc").scrollIntoView({behavior:"smooth"});st[1].onclick=()=>document.querySelector("h1").scrollIntoView({behavior:"smooth"});st[2].onclick=()=>document.getElementById("cv").scrollIntoView({behavior:"smooth",block:"center"})}}
