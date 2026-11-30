@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Neuer Unterschrift-Link · Provinzial Destanovic, Fellner &amp; Mundt</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--g:#00704a;--dg:#0f3d2b;--bg:#f3f5f4;--ink:#111318;--mute:#5f6670;--line:#dfe3e1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:16px 18px 18px}
+header b{font:800 18px Inter,sans-serif;letter-spacing:.04em}
+header small{display:block;opacity:.85;font-size:13px;margin-top:2px}
+main{max-width:560px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:22px;margin:4px 0 4px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:600;color:var(--dg);margin:0 0 4px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);margin-bottom:12px}
+textarea{min-height:80px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font:600 14px Inter,sans-serif;color:var(--mute);cursor:pointer}
+.chip.on{border-color:var(--g);background:#e6f2ec;color:var(--dg)}
+.btn{display:block;width:100%;border:0;border-radius:12px;background:var(--g);color:#fff;font:700 17px Inter,sans-serif;padding:16px;cursor:pointer;text-align:center;text-decoration:none}
+.btn:disabled{opacity:.5}
+.btn.sec{background:#fff;color:var(--dg);border:1.5px solid var(--g);margin-top:10px}
+.btn.wa{background:#25d366;margin-top:10px}
+.err{color:#b3261e;font-size:14px;min-height:20px;margin-top:8px}
+.link{font:600 15px ui-monospace,Menlo,monospace;background:#e6f2ec;border-radius:10px;padding:12px;word-break:break-all;margin:6px 0 4px}
+.hidden{display:none}
+.list a{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px}
+.list a:first-child{border-top:0}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fff4d6;color:#7a5600;white-space:nowrap;height:fit-content}
+.tag.ok{background:#e6f2ec;color:var(--dg)}
+.file{font-size:14px;color:var(--mute);margin:-6px 0 12px}
+</style>
+</head>
+<body>
+<header><b>PROVINZIAL</b><small>Geschäftsstelle Destanovic, Fellner &amp; Mundt · Unterschrift-Link erstellen</small></header>
+<main>
+ <section id="login">
+  <h1>Anmelden</h1><p class="sub">Nur für Beraterinnen und Berater der Geschäftsstelle.</p>
+  <div class="card">
+   <label for="ber">Berater</label>
+   <select id="ber"><option value="emil">Emil Destanovic</option><option value="julian">Julian Mundt</option><option value="benjamin">Benjamin Fellner</option><option value="natalja">Natalja Schubert</option></select>
+   <label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="6-stellige PIN">
+   <button class="btn" id="bLogin">Weiter</button><div class="err" id="eLogin"></div>
+  </div>
+ </section>
+
+ <section id="form" class="hidden">
+  <h1>Neuer Link</h1><p class="sub" id="hallo"></p>
+  <div class="card">
+   <label for="k">Kunde (Vor- und Nachname)</label><input id="k" autocomplete="off" placeholder="z. B. Maria Meier">
+   <label for="t">Worum geht es?</label><input id="t" autocomplete="off" placeholder="z. B. Gesamtkonzept vom 30.11.2026">
+   <label for="o">Ort</label><input id="o" value="Gütersloh">
+   <label>Was soll der Kunde ankreuzen können?</label>
+   <div class="chips" id="chips">
+    <button class="chip on" data-k="angebot">Angebot annehmen</button>
+    <button class="chip on" data-k="beratung">Beratung erhalten</button>
+    <button class="chip on" data-k="einwilligung">Kontakt erlaubt</button>
+    <button class="chip" data-k="digital">Unterlagen digital</button>
+    <button class="chip" data-k="kuendigung">Kündigungsauftrag</button>
+   </div>
+   <div id="vBox" class="hidden"><label for="v">Zu kündigende Verträge (einer pro Zeile)</label><textarea id="v" placeholder="Kfz GT-MM 123 (HUK-COBURG)&#10;Hausrat (Allianz)"></textarea></div>
+   <label for="f">Dokument für den Kunden (PDF, optional)</label><input id="f" type="file" accept="application/pdf,image/*"><div class="file" id="fInfo">Wird dem Kunden als Erstes gezeigt.</div>
+   <button class="btn" id="bMake">Link erstellen</button><div class="err" id="eMake"></div>
+  </div>
+ </section>
+
+ <section id="done" class="hidden">
+  <h1>Link fertig ✓</h1><p class="sub">Schicken Sie ihn dem Kunden per WhatsApp. Die unterschriebene PDF kommt automatisch per Mail zu Ihnen und liegt im Drive.</p>
+  <div class="card">
+   <div class="link" id="lnk"></div>
+   <a class="btn wa" id="bWa" target="_blank" rel="noopener">Per WhatsApp schicken</a>
+   <button class="btn sec" id="bCopy">Link kopieren</button>
+   <button class="btn sec" id="bNew">Nächsten Kunden anlegen</button>
+  </div>
+ </section>
+
+ <section id="meine" class="hidden">
+  <h1 style="font-size:18px;margin-top:10px">Meine letzten Links</h1>
+  <div class="card list" id="list"><span class="sub">Lädt …</span></div>
+ </section>
+</main>
+<script>
+const API="https://script.google.com/macros/s/AKfycbzacSNir-ImaAR-R9GrzzTVWBR0RjzOh70HGL7Bj-fnDp08FfLaNzVN0m-Aeu6hsnyaPA/exec";
+const $=id=>document.getElementById(id);
+let BER=null,PIN="";
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+if(store.get("ber"))$("ber").value=store.get("ber");
+async function call(o){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)});const j=await r.json();if(!j.ok)throw new Error(j.fehler||"Fehler");return j}
+function show(id){["login","form","done"].forEach(x=>$(x).classList.toggle("hidden",x!==id));$("meine").classList.toggle("hidden",id==="login")}
+async function liste(){try{const j=await call({a:"list",berater:$("ber").value,pin:PIN});$("list").innerHTML=j.links.length?j.links.map(l=>`<a href="${l.link}" target="_blank" rel="noopener"><span><b>${esc(l.kunde)}</b><br><small style="color:var(--mute)">${esc(l.titel)}</small></span><span class="tag ${/unterschrieben/.test(l.status)?"ok":""}">${esc(l.status)}</span></a>`).join(""):'<span class="sub">Noch keine Links.</span>'}catch(e){$("list").innerHTML='<span class="sub">'+esc(e.message)+'</span>'}}
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("bLogin").onclick=async()=>{$("eLogin").textContent="";$("bLogin").disabled=true;$("bLogin").textContent="Prüfe …";PIN=$("pin").value.trim();
+ try{const j=await call({a:"login",berater:$("ber").value,pin:PIN});BER=j.berater;store.set("ber",$("ber").value);$("hallo").textContent="Angemeldet als "+BER.n;show("form");liste()}
+ catch(e){$("eLogin").textContent=e.message}finally{$("bLogin").disabled=false;$("bLogin").textContent="Weiter"}};
+$("pin").addEventListener("keydown",e=>{if(e.key==="Enter")$("bLogin").click()});
+$("chips").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;c.classList.toggle("on");$("vBox").classList.toggle("hidden",!document.querySelector('.chip[data-k="kuendigung"].on'))};
+$("f").onchange=()=>{const f=$("f").files[0];$("fInfo").textContent=f?(f.name+" · "+(f.size/1048576).toFixed(1)+" MB"+(f.size>10485760?" – zu groß (max. 10 MB)":"")):"Wird dem Kunden als Erstes gezeigt."};
+function b64(file){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]);r.onerror=no;r.readAsDataURL(file)})}
+$("bMake").onclick=async()=>{const e=$("eMake");e.textContent="";
+ const b=[...document.querySelectorAll(".chip.on")].map(c=>c.dataset.k);
+ if(!$("k").value.trim())return e.textContent="Bitte Kundennamen eintragen.";
+ if(!b.length)return e.textContent="Bitte mindestens ein Kästchen wählen.";
+ const f=$("f").files[0];if(f&&f.size>10485760)return e.textContent="Dokument ist zu groß (max. 10 MB).";
+ $("bMake").disabled=true;$("bMake").textContent=f?"Lade Dokument hoch …":"Erstelle Link …";
+ try{const doc=f?{name:f.name,typ:f.type||"application/pdf",b64:await b64(f)}:null;
+  const j=await call({a:"create",berater:$("ber").value,pin:PIN,k:$("k").value.trim(),t:$("t").value.trim()||"Ihre Unterlagen",o:$("o").value.trim(),b,v:b.includes("kuendigung")?$("v").value:"",doc});
+  $("lnk").textContent=j.link;
+  const vn=$("k").value.trim().split(" ")[0];
+  $("bWa").href="https://wa.me/?text="+encodeURIComponent(`Hallo ${vn}, hier Ihre Unterlagen zum Lesen und Unterschreiben – einfach antippen, ankreuzen und mit dem Finger unterschreiben:\n${j.link}\n\nViele Grüße\n${BER.n}`);
+  show("done");liste()}
+ catch(x){e.textContent=x.message}finally{$("bMake").disabled=false;$("bMake").textContent="Link erstellen"}};
+$("bCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("lnk").textContent);$("bCopy").textContent="Kopiert ✓"}catch(e){$("bCopy").textContent="Bitte Link oben markieren"}setTimeout(()=>$("bCopy").textContent="Link kopieren",2000)};
+$("bNew").onclick=()=>{["k","t","v"].forEach(x=>$(x).value="");$("f").value="";$("fInfo").textContent="Wird dem Kunden als Erstes gezeigt.";show("form")};
+</script>
+</body>
+</html>
