@@ -51,9 +51,12 @@ input{-webkit-user-select:text;user-select:text;width:100%;font:16px Inter,sans-
 .steps span.on{background:var(--g);color:#fff;border-color:var(--g)}
 .doc{background:#fff;border-radius:16px;padding:12px;margin:0 0 16px;border:1px solid var(--line)}
 .doc h2{font:800 17px Inter,sans-serif;margin:2px 4px 10px;color:var(--dg)}
-.doc iframe{width:100%;height:min(70vh,620px);border:0;border-radius:10px;background:#eef1ef}
+.doc iframe{width:100%;height:260px;border:0;border-radius:10px;background:#eef1ef;display:block}
+.ifw{position:relative}.cover{position:absolute;inset:0;border-radius:10px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;background:linear-gradient(rgba(255,255,255,0) 45%,rgba(255,255,255,.95));text-decoration:none}
+.cover span{background:var(--g);color:#fff;font-weight:700;font-size:15px;border-radius:99px;padding:10px 18px}
+.steps span{cursor:pointer}
 .doc .open{display:block;text-align:center;margin-top:8px;color:var(--g);font-weight:700;font-size:14px;text-decoration:none;padding:8px}
-.mock{height:min(70vh,560px);overflow-y:auto;border-radius:10px;background:#e9ecea;padding:10px}
+.mock{height:300px;overflow-y:auto;border-radius:10px;background:#e9ecea;padding:10px}
 .pg{background:#fff;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.12);padding:18px 16px;margin:0 auto 12px;max-width:440px;aspect-ratio:1/1.414;font-size:11px;line-height:1.45;color:#222;overflow:hidden}
 .pg .hd{background:var(--g);color:#fff;margin:-18px -16px 12px;padding:10px 16px;font-weight:800;letter-spacing:.04em}
 .pg h3{font-size:15px;margin:0 0 6px;color:var(--dg)}.pg table{width:100%;border-collapse:collapse;margin:8px 0}.pg td{border-bottom:1px solid #e3e6e4;padding:4px 2px}.pg td+td{text-align:right;white-space:nowrap}
@@ -62,6 +65,7 @@ input{-webkit-user-select:text;user-select:text;width:100%;font:16px Inter,sans-
 .ber .av{flex:none;width:46px;height:46px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px}
 .ber b{display:block;color:var(--dg)}.ber span{font-size:13px;color:var(--mute)}
 .inapp{background:#fff4d6;color:#6a5000;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;margin:0 0 12px}
+.docbtn{display:flex;align-items:center;gap:12px;background:#eef7f2;border:1.5px solid var(--g);border-radius:14px;padding:14px;text-decoration:none;color:var(--dg)}.docbtn .ic{font-size:26px}.docbtn b{display:block;font-size:16px}.docbtn small{display:block;font-size:12.5px;color:var(--mute)}.docbtn .ar{margin-left:auto;font-size:20px;color:var(--g);font-weight:800}
 .legal{font-size:12px;color:var(--mute);margin-top:16px}
 button:focus-visible,input:focus-visible{outline:3px solid #7fc4a5;outline-offset:2px}
 </style>
@@ -99,7 +103,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 function MOCK(){const R=[["Kfz GT-MM 123","612,40 €","498,10 €"],["Hausrat 85 m²","148,00 €","119,60 €"],["Privathaftpflicht","89,00 €","71,90 €"],["Wohngebäude","702,00 €","611,30 €"]];
  return `<div class="mock"><div class="pg"><div class="hd">PROVINZIAL</div><h3>Gesamtkonzept für ${esc(D.k)}</h3><p>Beitragsvergleich bisher vs. Provinzial (Beispiel).</p><table><tr><td><b>Vertrag</b></td><td><b>bisher</b></td><td><b>Provinzial</b></td></tr>${R.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}<tr class="tot"><td>Gesamt / Jahr</td><td>1.551,40 €</td><td>1.300,90 €</td></tr></table><p><b>Ersparnis: 250,50 € pro Jahr</b></p><div class="bar" style="width:100%"></div><div class="bar" style="width:84%;opacity:.6"></div></div><div class="pg"><div class="hd">PROVINZIAL</div><h3>Leistungen & Lücken</h3><p>✓ Grobe Fahrlässigkeit mitversichert<br>✓ Elementarschäden eingeschlossen<br>✓ Neuwertentschädigung Hausrat<br>✓ Schadenservice vor Ort in Gütersloh</p><h3>Empfehlung</h3><p>Komplettwechsel aller Verträge zur Provinzial.</p></div></div><p class="why" style="margin-top:6px">Beispielseiten – im echten Link steht hier das PDF des Kunden.</p>`}
 const chk='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
-const doc=D.p?`<div class="doc"><h2>1 · Ihr Dokument: ${esc(D.t)}</h2>${D.p==="DEMO"?MOCK():`<iframe src="https://drive.google.com/file/d/${D.p}/preview" title="Dokument" loading="lazy"></iframe><a class="open" href="https://drive.google.com/file/d/${D.p}/view" target="_blank" rel="noopener">Dokument groß öffnen ↗</a>`}</div>`:"";
+const doc=D.p?`<div class="doc"><h2>1 · Ihr Dokument: ${esc(D.t)}</h2><a class="docbtn" href="${D.p==="DEMO"?"#":"https://drive.google.com/file/d/"+D.p+"/view"}" target="_blank" rel="noopener"><span class="ic">📄</span><span><b>Dokument öffnen</b><small>Öffnet sich in einem neuen Fenster – danach hierher zurück</small></span><span class="ar">↗</span></a></div>`:"";
 const INAPP=/; wv\)|FBAN|FBAV|Instagram|WhatsApp/i.test(navigator.userAgent);
 const BER=`<div class="ber"><div class="av">${BERATER.n.split(' ').map(w=>w[0]).join('')}</div><div><span>Ihr Berater</span><b>${esc(BERATER.n)}</b><span>${esc(BERATER.r)} · <span style="white-space:nowrap">${esc(BERATER.t)}</span></span></div></div>`;
 app.innerHTML=(INAPP?'<div class="inapp">Tipp: Damit das Zurücksenden klappt, oben rechts auf ⋮ bzw. das Teilen-Symbol tippen und „Im Browser öffnen“ wählen.</div>':'')+BER+(D.p?'<div class="steps"><span class="on">1 Lesen</span><span>2 Ankreuzen</span><span>3 Unterschrift</span></div>':"")+doc+
@@ -111,6 +115,7 @@ app.innerHTML=(INAPP?'<div class="inapp">Tipp: Damit das Zurücksenden klappt, o
   <p class="legal">Elektronische Unterschrift (einfache elektronische Signatur). Beim Absenden entsteht eine PDF mit Ihrer Unterschrift, Datum und Uhrzeit, die Sie uns per WhatsApp oder Mail schicken. Ihre Daten werden dabei nicht auf einem Server gespeichert.</p>`;
 const go=document.getElementById("go"),why=document.getElementById("why");
 let signed=false;
+{const st=document.querySelectorAll(".steps span");if(st.length){st[0].onclick=()=>document.querySelector(".doc").scrollIntoView({behavior:"smooth"});st[1].onclick=()=>document.querySelector("h1").scrollIntoView({behavior:"smooth"});st[2].onclick=()=>document.getElementById("cv").scrollIntoView({behavior:"smooth",block:"center"})}}
 function upd(){const st=document.querySelectorAll(".steps span");if(st.length){st[1].classList.toggle("on",sel.size>0);st[2].classList.toggle("on",signed)}const ok=signed&&sel.size>0&&document.getElementById("n").value.trim();go.disabled=!ok;why.textContent=ok?"Es öffnet sich WhatsApp oder Mail mit der unterschriebenen PDF.":!sel.size?"Bitte mindestens ein Kästchen wählen.":!signed?"Bitte im Feld unterschreiben.":"Bitte Namen eintragen."}
 app.addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;const k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle("on",sel.has(k));b.setAttribute("aria-pressed",sel.has(k));upd()});
 document.getElementById("n").addEventListener("input",upd);
