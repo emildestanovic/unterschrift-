@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Unterschrift – Benjamin Fellner · Provinzial Destanovic, Fellner &amp; Mundt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhig, vertrauenswürdig, wie ein gutes Bank-/Versicherungsformular.
+   IDEA: digitales Unterschriftsblatt – ein Blatt, eine Spalte, ein klarer Knopf.
+   PICTURE: großes Unterschriftsfeld, in das man direkt mit dem Finger schreibt.
+   COLOUR and TYPE: Provinzial-Grün #00704a auf Weiß, Dunkelgrün für Text-Akzente; Inter.
+   LAYOUT: eine Spalte, große Tap-Flächen, Knopf unten fest. */
+:root{color-scheme:light;--g:#00704a;--dg:#0f3d2b;--bg:#f3f5f4;--ink:#111318;--mute:#5f6670;--line:#dfe3e1}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;-webkit-user-select:none;user-select:none;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+header{background:var(--g);color:#fff;padding:16px 18px 18px}
+header b{font:800 18px Inter,sans-serif;letter-spacing:.04em}
+header small{display:block;opacity:.85;font-size:13px;margin-top:2px}
+main{max-width:640px;margin:0 auto;padding:16px 14px 120px}
+h1{font:800 26px/1.15 Inter,sans-serif;margin:6px 0 4px}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.demo{background:#fff4d6;color:#6a5000;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600;margin-bottom:12px}
+.opt{display:flex;gap:14px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px;margin:0 0 10px;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
+.opt.on{border-color:var(--g);background:#eef7f2}
+.box{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid #b9c2bd;display:grid;place-items:center;background:#fff}
+.opt.on .box{background:var(--g);border-color:var(--g)}
+.box svg{width:18px;height:18px;opacity:0}.opt.on .box svg{opacity:1}
+.opt b{display:block;font-size:16px;color:var(--dg)}
+.opt span{font-size:14px;color:#333a40}
+.opt ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.card{background:#fff;border-radius:16px;padding:14px;margin:14px 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row label:first-child{grid-column:1/-1}
+label{font-size:12px;color:var(--mute);display:block}
+input{-webkit-user-select:text;user-select:text;width:100%;font:16px Inter,sans-serif;padding:10px;border:1px solid var(--line);border-radius:10px;margin-top:3px;background:#fff;color:var(--ink)}
+.pad{position:relative;height:190px;border:2px dashed var(--g);border-radius:16px;background:#fff;touch-action:none;margin-top:6px;-webkit-user-select:none;user-select:none}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:14px}
+.pad .hint{position:absolute;inset:0;display:grid;place-items:center;color:#9aa39e;font-weight:600;pointer-events:none}
+.pad .line{position:absolute;left:16px;right:16px;bottom:44px;border-bottom:1px solid #cfd6d2;pointer-events:none}
+.mini{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px;color:var(--mute)}
+.lnk{background:none;border:0;color:var(--g);font:600 14px Inter,sans-serif;padding:8px;cursor:pointer}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+.go{display:block;width:100%;max-width:640px;margin:0 auto;min-height:54px;border:0;border-radius:14px;background:var(--g);color:#fff;font:800 17px Inter,sans-serif;cursor:pointer}
+.go:disabled{background:#b9c2bd}
+.why{max-width:640px;margin:6px auto 0;text-align:center;font-size:12px;color:var(--mute)}
+.done{text-align:center;padding:30px 10px}
+.done .ok{width:72px;height:72px;border-radius:50%;background:var(--g);display:grid;place-items:center;margin:0 auto 12px}
+.steps{display:flex;gap:6px;margin:4px 0 14px;font-size:12px;font-weight:600;color:var(--mute)}
+.steps span{flex:1;background:#fff;border-radius:99px;padding:6px 8px;text-align:center;border:1px solid var(--line)}
+.steps span.on{background:var(--g);color:#fff;border-color:var(--g)}
+.doc{background:#fff;border-radius:16px;padding:12px;margin:0 0 16px;border:1px solid var(--line)}
+.doc h2{font:800 17px Inter,sans-serif;margin:2px 4px 10px;color:var(--dg)}
+.doc iframe{width:100%;height:min(70vh,620px);border:0;border-radius:10px;background:#eef1ef}
+.doc .open{display:block;text-align:center;margin-top:8px;color:var(--g);font-weight:700;font-size:14px;text-decoration:none;padding:8px}
+.mock{height:min(70vh,560px);overflow-y:auto;border-radius:10px;background:#e9ecea;padding:10px}
+.pg{background:#fff;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.12);padding:18px 16px;margin:0 auto 12px;max-width:440px;aspect-ratio:1/1.414;font-size:11px;line-height:1.45;color:#222;overflow:hidden}
+.pg .hd{background:var(--g);color:#fff;margin:-18px -16px 12px;padding:10px 16px;font-weight:800;letter-spacing:.04em}
+.pg h3{font-size:15px;margin:0 0 6px;color:var(--dg)}.pg table{width:100%;border-collapse:collapse;margin:8px 0}.pg td{border-bottom:1px solid #e3e6e4;padding:4px 2px}.pg td+td{text-align:right;white-space:nowrap}
+.pg .tot td{font-weight:800;color:var(--g);border:0}.pg .bar{height:8px;border-radius:4px;background:var(--g);margin:3px 0 8px}
+.ber{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 14px}
+.ber .av{flex:none;width:46px;height:46px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px}
+.ber b{display:block;color:var(--dg)}.ber span{font-size:13px;color:var(--mute)}
+.inapp{background:#fff4d6;color:#6a5000;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;margin:0 0 12px}
+.legal{font-size:12px;color:var(--mute);margin-top:16px}
+button:focus-visible,input:focus-visible{outline:3px solid #7fc4a5;outline-offset:2px}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+</head>
+<body>
+<header><b>PROVINZIAL</b><small>Geschäftsstelle Destanovic, Fellner &amp; Mundt OHG · Gütersloh</small></header>
+<main id="app"></main>
+<div class="bar" id="bar"><button class="go" id="go" disabled>Unterschreiben &amp; zurücksenden</button><div class="why" id="why">Bitte mindestens ein Kästchen wählen und unterschreiben.</div></div>
+<script>
+{
+const BERATER={n:"Benjamin Fellner",r:"Geschäftsstellenleiter & Partner",m:"benjamin.fellner@provinzial.de",t:"Standort Avenwedde"};
+const MAIL=BERATER.m,FIRMA="Geschäftsstelle Destanovic, Fellner & Mundt OHG";
+const TXT={
+ angebot:["Angebot annehmen","Ich möchte die Vorschläge aus „{t}“ bei der Provinzial abschließen. Die Geschäftsstelle bereitet die Anträge vor. Maßgeblich sind Antrag, Police und Versicherungsbedingungen."],
+ beratung:["Beratung erhalten","Ich wurde zu den genannten Verträgen beraten. Meine Wünsche und Angaben sind im Dokument richtig wiedergegeben."],
+ einwilligung:["Kontakt erlaubt","Die Geschäftsstelle darf mich zu meinen Versicherungen per E-Mail, Telefon und WhatsApp kontaktieren. Widerruf jederzeit an "+MAIL+"."],
+ digital:["Unterlagen digital","Policen, Rechnungen und Post zu meinen Verträgen möchte ich per E-Mail statt per Brief erhalten."],
+ kuendigung:["Kündigungsauftrag","Ich beauftrage und bevollmächtige die "+FIRMA+", folgende Verträge in meinem Namen zum nächstmöglichen Termin zu kündigen:"]};
+// Daten kommen im Link nach dem # (werden nicht an einen Server übertragen)
+let D=null;const CODE={a:"angebot",b:"beratung",e:"einwilligung",k:"kuendigung",d:"digital"};
+const txt=t=>decodeURIComponent(t).replace(/--/g,"\u0000").replace(/-/g," ").replace(/\u0000/g,"-");
+try{const h=location.hash.slice(1);
+ if(h.startsWith("d="))D=JSON.parse(decodeURIComponent(escape(atob(h.slice(2).replace(/-/g,"+").replace(/_/g,"/")))));
+ else if(h.includes("/")){const p=h.split("/");D={k:txt(p[0]),t:txt(p[1]||""),o:"",b:[...(p[2]||"abe")].map(c=>CODE[c]).filter(Boolean),v:[]};
+  for(const x of p.slice(3)){const [key,...r]=x.split(":"),val=r.join(":");if(key==="o")D.o=txt(val);if(key==="p")D.p=val.replace(/[^\w-]/g,"");if(key==="v")D.v=val.split(";").map(txt).filter(Boolean)}}
+}catch(e){D=null}
+const LIVE=/github\.io$|provinzial-gt\.de$/.test(location.hostname);
+if(!D&&!LIVE)D={k:"Max Mustermann",t:"Gesamtkonzept vom 30.11.2026",o:"Gütersloh",b:["angebot","beratung","einwilligung","digital","kuendigung"],v:["Kfz GT-MM 123 (HUK-COBURG)","Hausrat (Allianz)"],p:"DEMO"};
+const app=document.getElementById("app");
+if(!D||!D.k||!(D.b||[]).length){app.innerHTML='<div class="done"><h1>Link unvollständig</h1><p class="sub">Bitte den Link direkt aus WhatsApp oder der E-Mail öffnen. Bei Fragen: '+MAIL+'</p></div>';document.getElementById("bar").style.display="none";throw new Error("kein Link")}
+const today=new Date().toLocaleDateString("de-DE",{day:"2-digit",month:"2-digit",year:"numeric"});
+const sel=new Set();
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function MOCK(){const R=[["Kfz GT-MM 123","612,40 €","498,10 €"],["Hausrat 85 m²","148,00 €","119,60 €"],["Privathaftpflicht","89,00 €","71,90 €"],["Wohngebäude","702,00 €","611,30 €"]];
+ return `<div class="mock"><div class="pg"><div class="hd">PROVINZIAL</div><h3>Gesamtkonzept für ${esc(D.k)}</h3><p>Beitragsvergleich bisher vs. Provinzial (Beispiel).</p><table><tr><td><b>Vertrag</b></td><td><b>bisher</b></td><td><b>Provinzial</b></td></tr>${R.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}<tr class="tot"><td>Gesamt / Jahr</td><td>1.551,40 €</td><td>1.300,90 €</td></tr></table><p><b>Ersparnis: 250,50 € pro Jahr</b></p><div class="bar" style="width:100%"></div><div class="bar" style="width:84%;opacity:.6"></div></div><div class="pg"><div class="hd">PROVINZIAL</div><h3>Leistungen & Lücken</h3><p>✓ Grobe Fahrlässigkeit mitversichert<br>✓ Elementarschäden eingeschlossen<br>✓ Neuwertentschädigung Hausrat<br>✓ Schadenservice vor Ort in Gütersloh</p><h3>Empfehlung</h3><p>Komplettwechsel aller Verträge zur Provinzial.</p></div></div><p class="why" style="margin-top:6px">Beispielseiten – im echten Link steht hier das PDF des Kunden.</p>`}
+const chk='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+const doc=D.p?`<div class="doc"><h2>1 · Ihr Dokument: ${esc(D.t)}</h2>${D.p==="DEMO"?MOCK():`<iframe src="https://drive.google.com/file/d/${D.p}/preview" title="Dokument" loading="lazy"></iframe><a class="open" href="https://drive.google.com/file/d/${D.p}/view" target="_blank" rel="noopener">Dokument groß öffnen ↗</a>`}</div>`:"";
+const INAPP=/; wv\)|FBAN|FBAV|Instagram|WhatsApp/i.test(navigator.userAgent);
+const BER=`<div class="ber"><div class="av">${BERATER.n.split(' ').map(w=>w[0]).join('')}</div><div><span>Ihr Berater</span><b>${esc(BERATER.n)}</b><span>${esc(BERATER.r)} · <span style="white-space:nowrap">${esc(BERATER.t)}</span></span></div></div>`;
+app.innerHTML=(INAPP?'<div class="inapp">Tipp: Damit das Zurücksenden klappt, oben rechts auf ⋮ bzw. das Teilen-Symbol tippen und „Im Browser öffnen“ wählen.</div>':'')+BER+(D.p?'<div class="steps"><span class="on">1 Lesen</span><span>2 Ankreuzen</span><span>3 Unterschrift</span></div>':"")+doc+
+ `<h1>${D.p?"2 · ":""}Ihre Entscheidung</h1><p class="sub">zu: ${esc(D.t)} · für ${esc(D.k)}</p>`+
+ (D.b||[]).filter(k=>TXT[k]).map(k=>`<button class="opt" type="button" data-k="${k}" aria-pressed="false"><span class="box">${chk}</span><div><b>${esc(TXT[k][0])}</b><span>${esc(TXT[k][1].replace("{t}",D.t))}</span>${k==="kuendigung"&&(D.v||[]).length?"<ul>"+D.v.map(v=>"<li>"+esc(v)+"</li>").join("")+"</ul>":""}</div></button>`).join("")+
+ `<div class="card"><div class="row"><label>Name<input id="n" value="${esc(D.k)}" autocomplete="name"></label><label>Ort<input id="o" value="${esc(D.o||"")}"></label><label>Datum<input id="d" value="${today}"></label></div>
+  <label style="margin-top:12px">Unterschrift</label><div class="pad" id="pad"><div class="line"></div><div class="hint" id="hint">Hier mit dem Finger unterschreiben</div><canvas id="cv" aria-label="Unterschriftsfeld"></canvas></div>
+  <div class="mini"><span id="st">Noch nicht unterschrieben</span><button class="lnk" type="button" id="clr">Löschen</button></div></div>
+  <p class="legal">Elektronische Unterschrift (einfache elektronische Signatur). Beim Absenden entsteht eine PDF mit Ihrer Unterschrift, Datum und Uhrzeit, die Sie uns per WhatsApp oder Mail schicken. Ihre Daten werden dabei nicht auf einem Server gespeichert.</p>`;
+const go=document.getElementById("go"),why=document.getElementById("why");
+let signed=false;
+function upd(){const st=document.querySelectorAll(".steps span");if(st.length){st[1].classList.toggle("on",sel.size>0);st[2].classList.toggle("on",signed)}const ok=signed&&sel.size>0&&document.getElementById("n").value.trim();go.disabled=!ok;why.textContent=ok?"Es öffnet sich WhatsApp oder Mail mit der unterschriebenen PDF.":!sel.size?"Bitte mindestens ein Kästchen wählen.":!signed?"Bitte im Feld unterschreiben.":"Bitte Namen eintragen."}
+app.addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b)return;const k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle("on",sel.has(k));b.setAttribute("aria-pressed",sel.has(k));upd()});
+document.getElementById("n").addEventListener("input",upd);
+// Unterschriftsfeld
+const cv=document.getElementById("cv"),ctx=cv.getContext("2d"),hint=document.getElementById("hint"),st=document.getElementById("st");
+function size(){const r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;const img=signed?cv.toDataURL():null;cv.width=r.width*dpr;cv.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.lineWidth=2.6;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#0b2a6b";if(img){const i=new Image();i.onload=()=>ctx.drawImage(i,0,0,r.width,r.height);i.src=img}}
+size();window.addEventListener("resize",size);
+let drawing=false,last=null,pts=0;
+const pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+cv.addEventListener("pointerdown",e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);drawing=true;last=pos(e);hint.style.display="none";ctx.beginPath();ctx.arc(last.x,last.y,1.2,0,7);ctx.fillStyle="#0b2a6b";ctx.fill()});
+cv.addEventListener("pointermove",e=>{if(!drawing)return;e.preventDefault();const p=pos(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;pts++});
+const end=()=>{if(!drawing)return;drawing=false;if(pts>8){signed=true;st.textContent="Unterschrieben ✓"}upd()};
+cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
+document.getElementById("clr").addEventListener("click",()=>{ctx.clearRect(0,0,cv.width,cv.height);signed=false;pts=0;hint.style.display="";st.textContent="Noch nicht unterschrieben";upd()});
+// PDF bauen und teilen
+async function sha(buf){try{const h=await crypto.subtle.digest("SHA-256",buf);return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("")}catch(e){return"–"}}
+function wrap(t,font,size,w){const out=[];let l="";for(const wd of t.split(" ")){const x=(l+" "+wd).trim();if(font.widthOfTextAtSize(x,size)>w){out.push(l);l=wd}else l=x}if(l)out.push(l);return out}
+async function buildPdf(){const{PDFDocument,StandardFonts,rgb}=PDFLib;const doc=await PDFDocument.create();const p=doc.addPage([595.28,841.89]);const F=await doc.embedFont(StandardFonts.Helvetica),B=await doc.embedFont(StandardFonts.HelveticaBold);
+  const G=rgb(0,.44,.29),INK=rgb(.07,.07,.09),GR=rgb(.37,.4,.44);let y=841.89;
+  p.drawRectangle({x:0,y:y-70,width:595.28,height:70,color:G});p.drawText("PROVINZIAL",{x:48,y:y-36,size:15,font:B,color:rgb(1,1,1)});p.drawText(FIRMA+" · Berliner Str. 107 · 33330 Gütersloh",{x:48,y:y-54,size:9,font:F,color:rgb(1,1,1)});
+  y-=108;p.drawText("Ihre Entscheidung & Unterschrift",{x:48,y,size:20,font:B,color:INK});y-=18;p.drawText("zu: "+D.t,{x:48,y,size:10.5,font:F,color:GR});y-=14;if(D.p&&D.p!=="DEMO"){p.drawText("Bezug: Dokument-ID "+D.p,{x:48,y,size:8.5,font:F,color:GR})}y-=14;
+  for(const k of (D.b||[]).filter(k=>TXT[k])){const on=sel.has(k);p.drawRectangle({x:48,y:y-3,width:13,height:13,borderColor:G,borderWidth:1.2,color:on?G:rgb(1,1,1)});if(on)p.drawText("X",{x:51.2,y:y-0.5,size:10,font:B,color:rgb(1,1,1)});
+    p.drawText(TXT[k][0]+(on?"  – gewählt":"  – nicht gewählt"),{x:70,y,size:11.5,font:B,color:on?INK:GR});y-=16;
+    for(const ln of wrap(TXT[k][1].replace("{t}",D.t),F,9.6,470)){p.drawText(ln,{x:70,y,size:9.6,font:F,color:on?INK:GR});y-=13}
+    if(k==="kuendigung")for(const v of (D.v||[])){p.drawText("• "+v,{x:80,y,size:9.6,font:F,color:on?INK:GR});y-=13}
+    y-=12}
+  const n=document.getElementById("n").value.trim(),o=document.getElementById("o").value.trim(),d=document.getElementById("d").value.trim();
+  y-=6;p.drawText("Name: "+n,{x:48,y,size:11,font:F,color:INK});p.drawText("Ort: "+o,{x:290,y,size:11,font:F,color:INK});p.drawText("Datum: "+d,{x:430,y,size:11,font:F,color:INK});y-=22;
+  const png=await doc.embedPng(cv.toDataURL("image/png"));const r=cv.getBoundingClientRect(),W=300,H=W*r.height/r.width;
+  p.drawImage(png,{x:48,y:y-H,width:W,height:H});y-=H+4;p.drawLine({start:{x:48,y},end:{x:348,y},thickness:.8,color:GR});y-=12;p.drawText("Unterschrift "+n,{x:48,y,size:9,font:F,color:GR});
+  const now=new Date();const meta=`Unterschrieben am ${now.toLocaleDateString("de-DE")} um ${now.toLocaleTimeString("de-DE")} · Gerät: ${navigator.userAgent.slice(0,90)}`;
+  const raw=JSON.stringify({D,sel:[...sel],n,o,d,t:now.toISOString()});const h=await sha(new TextEncoder().encode(raw+cv.toDataURL()));
+  p.drawText("Berater: "+BERATER.n+" · "+BERATER.m,{x:48,y:110,size:8.5,font:F,color:GR});p.drawText("Prüfangaben",{x:48,y:96,size:9,font:B,color:GR});for(const [i,ln] of wrap(meta,F,7.5,500).concat(["Prüfwert (SHA-256): "+h.slice(0,64)]).entries())p.drawText(ln,{x:48,y:84-i*10,size:7.5,font:F,color:GR});
+  p.drawText("Einfache elektronische Signatur. Anträge entstehen erst über die Provinzial; maßgeblich sind Antrag, Police und Bedingungen.",{x:48,y:34,size:7.5,font:F,color:GR});
+  return await doc.save()}
+go.addEventListener("click",async()=>{go.disabled=true;go.textContent="Wird erstellt …";let bytes;
+  try{bytes=await buildPdf()}catch(e){go.textContent="Unterschreiben & zurücksenden";go.disabled=false;why.textContent="PDF konnte nicht erstellt werden – bitte erneut tippen.";return}
+  const name="Unterschrift "+(document.getElementById("n").value.trim()||"Kunde")+".pdf";const file=new File([bytes],name,{type:"application/pdf"});
+  let shared=false;try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name,text:"Unterschrieben: "+D.t});shared=true}}catch(e){shared=e&&e.name==="AbortError"?false:false}
+  const url=URL.createObjectURL(file);
+  app.innerHTML=`<div class="done"><div class="ok">${chk.replace('width:18px','')}</div><h1>${shared?"Danke – gesendet!":"Fertig unterschrieben"}</h1><p class="sub">${shared?"Danke! Bitte prüfen Sie kurz, dass die PDF im WhatsApp-Chat mit "+esc(BERATER.n)+" angekommen ist. Zur Sicherheit können Sie sie hier auch speichern.":"Fast geschafft: Bitte die PDF speichern und per WhatsApp an "+esc(BERATER.n)+" oder per Mail an "+MAIL+" senden."}</p>${`<a class="go" style="line-height:54px;text-decoration:none" href="${url}" download="${esc(name)}">PDF speichern</a>`}</div>`;
+  document.getElementById("bar").style.display="none"});
+upd();
+}
+</script>
+</body>
+</html>
