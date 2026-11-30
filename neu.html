@@ -45,7 +45,7 @@ textarea{min-height:80px;resize:vertical}
   <h1>Anmelden</h1><p class="sub">Nur für Beraterinnen und Berater der Geschäftsstelle.</p>
   <div class="card">
    <label for="ber">Berater</label>
-   <select id="ber"><option value="emil">Emil Destanovic</option><option value="julian">Julian Mundt</option><option value="benjamin">Benjamin Fellner</option><option value="natalja">Natalja Schubert</option><option value="leon">Leon Compin</option></select>
+   <select id="ber"><option value="emil">Emil Destanovic</option><option value="julian">Julian Mundt</option><option value="benjamin">Benjamin Fellner</option><option value="natalja">Natalja Schubert</option></select>
    <label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="6-stellige PIN">
    <button class="btn" id="bLogin">Weiter</button><div class="err" id="eLogin"></div>
   </div>
@@ -118,6 +118,14 @@ $("bMake").onclick=async()=>{const e=$("eMake");e.textContent="";
  catch(x){e.textContent=x.message}finally{$("bMake").disabled=false;$("bMake").textContent="Link erstellen"}};
 $("bCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("lnk").textContent);$("bCopy").textContent="Kopiert ✓"}catch(e){$("bCopy").textContent="Bitte Link oben markieren"}setTimeout(()=>$("bCopy").textContent="Link kopieren",2000)};
 $("bNew").onclick=()=>{["k","t","v"].forEach(x=>$(x).value="");$("f").value="";$("fInfo").textContent="Wird dem Kunden als Erstes gezeigt.";show("form")};
+// Vorausfüllen per Link: neu.html#ber=leon&k=Name&t=Thema&o=Ort&b=angebot,beratung&v=Vertrag 1|Vertrag 2
+(function(){try{const h=new URLSearchParams(location.hash.slice(1));if(!h.toString())return;const g=k=>(h.get(k)||"").trim();
+ if(g("ber"))$("ber").value=g("ber");["k","t","o"].forEach(x=>{if(g(x))$(x).value=g(x)});
+ if(g("b")){const s=g("b").split(",");document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",s.includes(c.dataset.k)))}
+ if(g("v"))$("v").value=g("v").split("|").join("\n");
+ $("vBox").classList.toggle("hidden",!document.querySelector('.chip[data-k="kuendigung"].on'));
+ if(g("k")){const n=document.createElement("p");n.style.cssText="margin:0 0 12px;color:#0f3d2b;font-weight:600;font-size:14px;background:#e6f2ec;border-radius:10px;padding:10px 12px";n.textContent="Vorausgefüllt für "+g("k")+" – nur PIN eingeben, dann „Link erstellen“.";$("login").querySelector(".card").prepend(n)}
+}catch(e){}})();
 </script>
 </body>
 </html>
